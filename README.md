@@ -1,20 +1,41 @@
-# WireBench v1.2.0 — Pixel, Samsung & Motorola FRP + ADB Enable Proxy (Android 16 & 17)
+# WireBench FRP Tool v1.2.2 — Pixel, Motorola & Samsung FRP + ADB Enable Proxy (Android 16 & 17)
 
-**By TFast Digital Agency** · 🌐 **[tfastunlocker.com](https://tfastunlocker.com)** · 💬 **WhatsApp: [+256 751 399 620](https://wa.me/256751399620)**
+**By TFast Digital Agency** · 🌐 **[tfastunlocker.com/wirebench-loader](https://tfastunlocker.com/wirebench-loader)** · 💬 **WhatsApp: [+256 751 399 620](https://wa.me/256751399620)**
 
-[![Website](https://img.shields.io/badge/Website-tfastunlocker.com-2DD4BF?style=flat-square)](https://tfastunlocker.com)
+[![Website](https://img.shields.io/badge/Website-tfastunlocker.com-2DD4BF?style=flat-square)](https://tfastunlocker.com/wirebench-loader)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-%2B256751399620-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/256751399620)
-[![Android](https://img.shields.io/badge/Android-16%20%7C%2017-4ADE80?style=flat-square)](https://tfastunlocker.com)
-[![Version](https://img.shields.io/badge/WireBench-v1.2.0-0C0E12?style=flat-square)](https://tfastunlocker.com)
+[![Android](https://img.shields.io/badge/Android-16%20%7C%2017-4ADE80?style=flat-square)](https://tfastunlocker.com/wirebench-loader)
+[![Version](https://img.shields.io/badge/WireBench-v1.2.2-0C0E12?style=flat-square)](https://github.com/tfastdigital/wirebench/releases/tag/v1.2.2)
 
 ![WireBench Target Selector](assets/screen-1-families.png)
+
 ![WireBench Workbench](assets/screen-2-proxi-pixel.png)
+
+---
+
+## Download Official Installer (v1.2.2 — VIP Exclusive)
+
+- **Website:** [https://tfastunlocker.com/wirebench-loader](https://tfastunlocker.com/wirebench-loader)
+- **Direct Offline Setup:** [TfastDigitalWireBenchLoader.v1.2.2.OfflineSetup.exe](https://tfastunlocker.com/downloads/TfastDigitalWireBenchLoader.v1.2.2.OfflineSetup.exe)
+- **VIP Access / Activation:** [@tfastunlocker_bot](https://t.me/tfastunlocker_bot) · Channel: [@tfasthub](https://t.me/tfasthub)
+
+---
+
+## What's New in v1.2.2 (Applies to Pixel, Motorola & Samsung)
+
+All three targets (**Google Pixel**, **Motorola**, and **Samsung**) share the same preflight, encrypted vault, and Wi-Fi proxy engine. Version **v1.2.2** resolves:
+
+- **Fixed false "missing files" preflight errors on Motorola & Samsung:** Preflight now recognizes the embedded encrypted vault before pressing **Start** and passes the freshly mounted vault path directly into the pipeline on Start.
+- **Automatic Windows Defender Firewall inbound TCP rules:** Automatically opens inbound TCP rules for the active proxy port (`8443`) and proxy engine so phones on Manual Wi-Fi Proxy or Hotspot receive full internet passthrough instead of staying *"Connected, no internet"*.
+- **Smart physical LAN IPv4 detection:** Automatically detects the active physical Wi-Fi/Ethernet LAN IP and skips VirtualBox, VMware, Hyper-V, WSL, VPN, and APIPA (`169.254.x.x`) adapters.
+- **Automatic stale proxy cleanup & bind verification:** Clears any orphaned proxy process holding port `8443` before startup and verifies the TCP socket is listening before accepting phone connections.
+- **Automatic Manual IP fallback when Hotspot is unavailable:** If Windows Mobile Hotspot is busy/unavailable, WireBench automatically switches to the **Manual** tab with the live LAN IP & port (and allows switching between Hotspot + QR and Manual even while running).
 
 ---
 
 ## Overview
 
-**WireBench** (**ADB Enable Proxy**) is a commercial GSM & Android service solution from **TFast Digital Agency** for enabling ADB on **Google Pixel** and **Motorola** devices (alongside **Samsung** root + FRP workflows) directly through the **Google Setup Wizard** on **Android 16 and Android 17**. It is available for licensing, OEM/service-tool integration, and commercial deployment.
+**WireBench FRP Tool** (**ADB Enable Proxy**) is an in-house commercial GSM & Android service solution built by **TFast Digital Agency** for enabling ADB on **Google Pixel**, **Motorola**, and **Samsung** devices directly through the **Google Setup Wizard** on **Android 16 and Android 17**. It is available for VIP users, commercial licensing, OEM/service-tool integration, and source-code licensing.
 
 The Google Setup Wizard does not expose ADB by default; the local proxy supplies the provisioning response that enables USB debugging while the device remains in setup. **The proxy stops automatically as soon as ADB is authorized.**
 
@@ -25,8 +46,6 @@ After a factory reset, a device with **Factory Reset Protection (FRP)** lands on
 1. **Hotspot + QR / Manual Wi-Fi Proxy**: Device joins the local proxy during Google Setup Wizard.
 2. **ADB Authorization**: Provisioning response enables USB debugging; proxy stops immediately once ADB is authorized.
 3. **FRP Stage**: Brand-specific FRP workflow runs (`TradeInMode` on Google Pixel, `Root + Frp.bin` on Motorola, `Temp Root + FRP Erase` on Samsung).
-
-*Full technical documentation and integration kits are provided upon licensing agreement.*
 
 ---
 
@@ -48,16 +67,21 @@ After a factory reset, a device with **Factory Reset Protection (FRP)** lands on
 ### Samsung
 - **Samsung Galaxy**: ADB Enable (proxy) + temporary root + FRP over ADB
 
-> Only **Google Pixel** and **Motorola** are in the tested ADB Enable Proxy scope. Tested Motorola models are validated on **Android 16 / 17**; compatibility also depends on the Google Setup Wizard / GMS version and device security patch. Other models may work but are not officially tested.
+> Tested Motorola and Pixel models are validated on **Android 16 / 17**; compatibility also depends on the Google Setup Wizard / GMS version and device security patch.
 
 ---
 
-## Requirements
+## Requirements & Network Troubleshooting
 
 - Device at the **Google Setup Wizard**
-- Phone and host PC on the **same Wi-Fi network** (or **Hotspot + QR**), without client isolation
+- Phone and host PC on the **same Wi-Fi network** (or **Hotspot + QR**), without AP/Client Isolation
 - USB cable connected to accept the ADB authorization prompt
 - **Authorized service use only**: Use only on devices you own or are authorized to service
+
+### Manual Wi-Fi Proxy Troubleshooting (Pixel, Motorola & Samsung)
+WireBench v1.2.2 automatically configures **Windows Defender Firewall** and picks the correct physical LAN IPv4. If a phone still shows **"Connected, no internet"** in Manual mode:
+1. **Router AP / Client Isolation:** Guest, café, hotel, or office routers often block device-to-PC traffic on the same Wi-Fi. Use **Hotspot + QR** (or disable AP/Client Isolation in your router settings).
+2. **Third-Party Antivirus Firewalls:** Security suites such as **Avast, Kaspersky, ESET, or Bitdefender** manage their own firewall independently of Windows Defender. Allow inbound **TCP port `8443`** on your private/local LAN (or temporarily pause the third-party firewall) during the operation.
 
 ---
 
@@ -84,10 +108,11 @@ After a factory reset, a device with **Factory Reset Protection (FRP)** lands on
 
 ## Licensing & Contact (How to Buy)
 
-For commercial licensing, tool integration, source access, or custom implementation:
+For VIP access, commercial licensing, tool integration, source code access, or custom implementation:
 
 - **WhatsApp**: [+256 751 399 620](https://wa.me/256751399620) (`+256751399620`)
-- **Official Store / Website**: [https://tfastunlocker.com](https://tfastunlocker.com)
+- **Official Website**: [https://tfastunlocker.com/wirebench-loader](https://tfastunlocker.com/wirebench-loader)
+- **Telegram Bot**: [@tfastunlocker_bot](https://t.me/tfastunlocker_bot)
 - **Agency**: [https://tfastdigital.com](https://tfastdigital.com)
 - **GitHub**: [@tfastdigital](https://github.com/tfastdigital)
 
@@ -95,4 +120,4 @@ For commercial licensing, tool integration, source access, or custom implementat
 
 **Keywords**: `WireBench` · `TFast Digital Agency` · `tfastunlocker.com` · `Pixel FRP` · `Pixel 10 FRP` · `Pixel 11 FRP` · `Motorola FRP Android 16` · `Motorola FRP Android 17` · `Samsung FRP` · `ADB Enable Proxy` · `Google Setup Wizard ADB` · `TradeInMode FRP` · `Timer Temp Root Pixel`
 
-*Copyright © 2026 TFast Digital Agency. All rights reserved.*
+*Copyright © 2026–2027 TFast Digital Agency. All rights reserved.*
